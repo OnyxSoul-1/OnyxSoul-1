@@ -1,0 +1,20 @@
+name: My YourTomo cat
+
+on:
+  schedule:
+    - cron: "23 */6 * * *" # Updates every 6 hours
+  workflow_dispatch: # Allows manual one-click run
+
+permissions:
+  contents: write
+
+jobs:
+  pet:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: prsdx/github-pet@v1
+        with:
+          username: OnyxSoul-1
+          pet-name: "CAT"
+          timezone-offset-minutes: "480" # UTC+8 in minutes — change if needed
