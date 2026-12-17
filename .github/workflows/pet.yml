@@ -2,8 +2,11 @@ name: My YourTomo cat
 
 on:
   schedule:
-    - cron: "23 */6 * * *" # Updates every 6 hours
-  workflow_dispatch: # Allows manual one-click run
+    - cron: "23 */6 * * *"
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/pet.yml"
 
 permissions:
   contents: write
@@ -16,5 +19,17 @@ jobs:
       - uses: prsdx/github-pet@v1
         with:
           username: OnyxSoul-1
+          token: ${{ secrets.GITHUB_TOKEN }}
           pet-name: "CAT"
-          timezone-offset-minutes: "480" # UTC+8 in minutes — change if needed
+          accent-color: "#f0c850"
+          output-dir: dist
+          timezone-offset-minutes: "480"
+      - name: Ensure SVGs are pushed
+        run: |
+          if [ -n "$(git status --porcelain dist)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add dist
+            git commit -m "chore: update CAT pet SVGs"
+            git push
+          fi
